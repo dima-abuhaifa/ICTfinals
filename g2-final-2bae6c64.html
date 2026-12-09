@@ -787,9 +787,9 @@ const EXAM = {
           noLabel:true, choices:[{t:'', nm:'Redo', pic:WI.redo}, {t:'', nm:'Undo', pic:WI.undo}, {t:'', nm:'Save', pic:WI.save}], ok:0 } ] }
     ]},
     { title:'Part C · Find, Replace, spelling and Change Case', ar:'البحث والاستبدال والإملاء وتغيير حالة الأحرف', items:[
-      { type:'task', q:'Open the <b>Find and Replace</b> box. Tap <b>Find</b>.', ar:'افتح مربع البحث. اضغط بحث.', say:'Open the Find and Replace box. Tap Find.',
+      { type:'task', q:'Tap the <b>Find</b> button.', ar:'اضغط على زر بحث.', say:'Tap the Find button.',
         how:['Home', I('find')+' Find'], solve:[['t','.wrib [data-act="find"]']], setup:()=>newW({doc:toks('This is the first file .'), cur:0}), check:W=>W.dlg==='find' },
-      { type:'task', q:'Open the <b>Replace</b> box. Tap <b>Replace</b>.', ar:'افتح مربع الاستبدال. اضغط استبدال.', say:'Open the Replace box. Tap Replace.',
+      { type:'task', q:'Tap the <b>Replace</b> button.', ar:'اضغط على زر استبدال.', say:'Tap the Replace button.',
         how:['Home', I('repl')+' Replace'], solve:[['t','.wrib [data-act="replace"]']], setup:()=>newW({doc:toks('This is the first file .'), cur:0}), check:W=>W.dlg==='replace' },
       { pool:[ spellTask('This is my school bag .','scool','school','cool'), spellTask('I love my family .','famly','family','fame'), spellTask('The cat is happy .','hapy','happy','hippo') ] },
       { pool:[ caseTask('upper','UPPERCASE','أحرف كبيرة','My name is Rita .','MY NAME IS RITA .'), caseTask('lower','lowercase','أحرف صغيرة','My Name Is Rita .','my name is rita .') ] },
