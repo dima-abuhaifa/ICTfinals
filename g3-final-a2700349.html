@@ -539,6 +539,61 @@ body.in-exam main#app{padding:0!important;max-width:none}
 .tag.dev{background:#EAF4FF;color:#1C5FD6}
 pre.code{background:#0f2340;color:#dfeaff;border-radius:12px;padding:12px;font-size:13px;overflow:auto;white-space:pre;max-height:360px;margin-top:10px}
 
+/* ===== Word screen: as big as the screen allows (stack or side layout, set by fitSim) ===== */
+.simwrap .simbox{aspect-ratio:auto;max-width:none}
+.simbox .wd{height:var(--wh,450px)}
+.simbox .wdoc{height:calc(252px + var(--xh,0px))}
+.simbox .wpage{height:calc(244px + var(--xh,0px))}
+.simbox .wv{height:calc(252px + var(--xh,0px))}
+.simbox .wh{top:calc(414px + var(--xh,0px))}
+.simbox .wstat{top:calc(428px + var(--xh,0px))}
+.exam.sim{gap:8px}
+.exam.sim .simwrap{justify-content:flex-start;gap:6px}
+@media (orientation:portrait){ .exam.sim{padding-left:6px;padding-right:6px} }
+.rotip{display:none;flex:none;align-items:center;gap:8px;background:#FFF6D6;border:2px solid #FFC21A;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;color:var(--ink)}
+.rotip.on{display:flex}
+.rotip .rph{display:inline-block;font-size:22px;animation:rot 2.4s ease-in-out infinite}
+@keyframes rot{0%,30%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+/* side layout: Word screen on the left, question + buttons on the right */
+.exam.sim.side{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,28vw,360px);grid-template-rows:minmax(0,1fr) auto;padding:8px 8px 8px 8px;column-gap:10px;row-gap:8px}
+.exam.sim.side .qbody{grid-column:1;grid-row:1 / span 2;min-width:0}
+.exam.sim.side .simwrap{align-items:flex-start;justify-content:center}
+.exam.sim.side .qcard{grid-column:2;grid-row:1;flex-wrap:wrap;align-content:flex-start;align-self:stretch;overflow:auto;gap:8px 10px;padding:10px 12px}
+.exam.sim.side .qt{order:3;flex-basis:100%}
+.exam.sim.side .qt h2{font-size:clamp(20px,2.3vw,30px);line-height:1.2}
+.exam.sim.side .qm{margin-right:auto}
+.exam.sim.side .say{margin-left:auto}
+.exam.sim.side .efoot{grid-column:2;grid-row:2;flex-direction:column;align-items:stretch;gap:8px;padding-bottom:46px}
+.exam.sim.side .efoot .hint{flex:none}
+.exam.sim.side .reset{width:100%}
+.exam.sim.side .next{min-width:0;width:100%;margin:0}
+@media (max-height:520px){
+  body.in-exam .bar-in{min-height:46px;padding-top:3px;padding-bottom:3px}
+  .exam.sim.side .qt .sec{display:none}
+  .exam.sim.side .qn{width:40px;height:40px;font-size:22px}
+  .exam.sim.side .say{width:46px;height:46px}
+  .exam.sim.side .qt h2{font-size:20px}
+  .exam.sim.side .qt .ar,.exam.sim.side .qt .qsub{font-size:16px}
+  .exam.sim.side .next{min-height:52px;font-size:24px}
+  .exam.sim.side .reset{min-height:44px;font-size:16px}
+  .exam.sim.side .efoot{padding-bottom:40px}
+}
+
+/* ===== tap feedback ===== */
+.tapfx{position:fixed;z-index:3000;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:5px solid #FFC21A;background:#FFC21A33;pointer-events:none;animation:tapfx .6s ease-out forwards}
+@keyframes tapfx{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.simbox .wd [data-act]{transition:transform .08s}
+.simbox .wd [data-act]:active{transform:scale(.9);background:#FFE38A!important;border-color:#e5a800!important}
+.simbox .wd .fxbtn{animation:fxbtn .7s ease-out}
+@keyframes fxbtn{0%{background:#FFC21A;box-shadow:0 0 0 4px #FFC21A;transform:scale(1.12)}60%{background:#FFE38A;box-shadow:0 0 0 3px #FFC21A88;transform:scale(1)}100%{box-shadow:0 0 0 0 #FFC21A00}}
+.simbox .wd .fxword{animation:fxword .9s ease-out 1}
+@keyframes fxword{0%,50%{outline:3px solid #FFC21A;outline-offset:2px;border-radius:3px;box-shadow:0 0 0 6px #FFC21A66}100%{outline:3px solid #FFC21A00;box-shadow:0 0 0 0 #FFC21A00}}
+#simtoast{position:fixed;z-index:3001;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;background:#7B3FE4;color:#fff;font-family:var(--display);font-weight:800;font-size:clamp(22px,3.4vw,34px);padding:8px 22px;border-radius:999px;box-shadow:0 6px 0 #4f22a0,0 10px 24px #0004;white-space:nowrap;display:flex;align-items:center;gap:10px;transition:opacity .15s,transform .2s cubic-bezier(.3,1.6,.5,1)}
+#simtoast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#simtoast.quiet{background:#fff;color:var(--ink);border:3px solid #C9DCF2;box-shadow:0 6px 0 #16305a22,0 10px 24px #0002;font-size:clamp(18px,2.6vw,26px)}
+#simtoast .sw{display:inline-block;width:28px;height:28px;border-radius:7px;border:2px solid #fff}
+#simtoast.quiet .sw{border-color:#9fb0c8}
+
 </style>
 <header class="bar"><div class="bar-in"><button class="homebtn" id="homeBtn"></button></div></header>
 <main id="app"></main>
@@ -1264,21 +1319,101 @@ const CLEANUP = [];
 function cleanup(){ while (CLEANUP.length) { try { CLEANUP.pop()(); } catch(e){} } }
 
 /* ---------- 3) PART: tap a part of the Word window ---------- */
-function simShell(){ return `<div class="simwrap"><div class="simbox" id="simbox"></div></div>`; }
+function simShell(){ return `<div class="simwrap"><div class="rotip" id="rotip"><span class="rph">📱</span> Turn the tablet sideways to make the screen bigger.</div><div class="simbox" id="simbox"></div></div>`; }
+/* Make the Word screen as big as the screen allows.
+   Two layouts are tried and the bigger one wins:
+   - "stack": question on top, Word screen below (best when the screen is tall)
+   - "side":  Word screen on the left, question and Next on the right (best when the screen is wide)
+   The Word window also grows taller to fill empty space under it. */
 function fitSim(){
   setHb();
-  const box=$('#simbox'), B=$('#qbody'); if (!box || !B) return;
-  const h=B.clientHeight, w=B.clientWidth;
-  const ww=Math.max(260, Math.min(w, h*1.6));
-  box.style.width=ww+'px'; box.style.setProperty('--s', ww/720);
+  const box=$('#simbox'), B=$('#qbody'), ex=$('.exam'); if (!box || !B || !ex) return;
+  ex.classList.add('sim');
+  box.style.width='0px'; box.style.height='0px';
+  const tip=$('#rotip'); if (tip) tip.classList.remove('on');
+  const measure = side => { ex.classList.toggle('side', side); const t=tip && tip.classList.contains('on') ? tip.offsetHeight+6 : 0; const w=B.clientWidth, h=B.clientHeight-t; return {w, h, s:Math.min(w/720, h/450)}; };
+  const a=measure(false), b=measure(true);
+  let m = b.s > a.s*1.05 ? b : a;
+  ex.classList.toggle('side', m===b);
+  /* phone held upright: tell the teacher/student that sideways gives a bigger screen */
+  if (m===a && tip && innerHeight>innerWidth && m.s<0.75){ tip.classList.add('on'); m=measure(false); }
+  const s=Math.max(0.2, m.s), vh=Math.max(450, Math.min(m.h/s, 1000));
+  box.style.width=(720*s)+'px'; box.style.height=(vh*s)+'px';
+  box.style.setProperty('--s', s); box.style.setProperty('--wh', vh+'px'); box.style.setProperty('--xh', (vh-450)+'px');
 }
 addEventListener('resize', ()=>fitSim());
-addEventListener('orientationchange', ()=>setTimeout(fitSim,250));
+addEventListener('orientationchange', ()=>{ setTimeout(fitSim,250); setTimeout(fitSim,700); });
+
+/* ---------- tap feedback inside the Word screen ----------
+   Every tap shows a ring where the finger touched and makes a soft click.
+   Buttons light up, and actions with no big change on the page (Copy, Cut,
+   Paste, Undo, Bold ...) show a short message, so the child knows the tap worked.
+   The messages only say what happened. They never say right or wrong. */
+const FX = {
+  ring(x, y){ const r=document.createElement('div'); r.className='tapfx'; r.style.left=x+'px'; r.style.top=y+'px'; document.body.appendChild(r); setTimeout(()=>r.remove(), 650); },
+  toast(html, quiet){
+    const box=$('#simbox'); if (!box) return;
+    let t=$('#simtoast'); if (!t){ t=document.createElement('div'); t.id='simtoast'; document.body.appendChild(t); }
+    const pg=box.querySelector('.wpage') || box, r=pg.getBoundingClientRect();
+    t.innerHTML=html; t.classList.toggle('quiet', !!quiet);
+    t.style.left=(r.left+r.width/2)+'px'; const sc=parseFloat(box.style.getPropertyValue('--s'))||1; t.style.top=(r.top+Math.min(r.height*0.62, 170*sc))+'px';
+    t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+    clearTimeout(FX.tt); FX.tt=setTimeout(()=>t.classList.remove('show'), 1500);
+    if (!quiet) tone([[880,.07],[1175,.1]]);
+  },
+  hide(){ const t=$('#simtoast'); if (t) t.remove(); clearTimeout(FX.tt); },
+  /* light up the button again after the screen is redrawn */
+  flashBtn(act, arg){ const box=$('#simbox'); if (!box) return;
+    const q=`[data-act="${act}"]`+(arg!=null?`[data-arg="${String(arg).replace(/"/g,'\\"')}"]`:'');
+    let el=null; try { el=box.querySelector(q); } catch(e){}
+    if (el){ el.classList.remove('fxbtn'); void el.offsetWidth; el.classList.add('fxbtn'); } },
+  /* make words on the page blink */
+  flashWords(a, b){ const box=$('#simbox'); if (!box) return;
+    for (let i=a;i<=b;i++){ const el=box.querySelector(`#wpage [data-wi="${i}"], .wpage [data-wi="${i}"]`); if (el) el.classList.add('fxword'); } }
+};
+const swatch = c => `<span class="sw" style="background:${c||'#000'}"></span>`;
+const FXNAME = { bold:'<b>B</b> Bold', italic:'<i>I</i> Italic', underline:'<u>U</u> Underline', strike:'<s>abc</s> Strikethrough', sup:'x² Superscript', sub:'x₂ Subscript',
+  left:'Align Left', center:'Center', right:'Align Right', justify:'Justify',
+  'case-upper':'🔠 UPPERCASE', 'case-lower':'🔡 lowercase', 'case-cap':'Aa Capitalize Each Word', 'case-sentence':'Aa Sentence case.', 'case-toggle':'aA tOGGLE cASE',
+  'bullets-go':'• Bullets', 'numbering-go':'1. Numbering' };
+function snapW(){ return { doc:JSON.stringify(W.doc), clip:JSON.stringify(W.clip), sel:W.sel?[...W.sel]:null, ctx:W.ctx, hist:(W.hist||[]).length, redo:(W.redo||[]).length, pen:W.pen }; }
+function tapFeedback(n, a, before){
+  const changed = JSON.stringify(W.doc)!==before.doc;
+  const hadSel = !!before.sel || (before.ctx!=null);
+  const selFlash = () => { const s=W.sel || before.sel; if (s) FX.flashWords(s[0], s[1]); };
+  const NOSEL = '👆 First select a word.';
+  switch (n){
+    case 'copy':  if (hadSel){ FX.toast('📋 Copied!'); selFlash(); } else FX.toast(NOSEL, true); return;
+    case 'cut':   if (changed) FX.toast('✂️ Cut!'); else FX.toast(NOSEL, true); return;
+    case 'paste': if (changed){ FX.toast('📋 Pasted!'); const c=(W.clip||[]).length; if (c) FX.flashWords(W.cur-c, W.cur-1); } else FX.toast('Nothing to paste.', true); return;
+    case 'undo':  if (changed) FX.toast('↩️ Undo'); else FX.toast('Nothing to undo.', true); return;
+    case 'redo':  if (changed) FX.toast('↪️ Redo'); else FX.toast('Nothing to redo.', true); return;
+    case 'change': case 'sugg': if (changed) FX.toast('✏️ Changed!'); return;
+    case 'bold': case 'italic': case 'underline': case 'strike': case 'sup': case 'sub': {
+      if (!before.sel){ FX.toast(NOSEL, true); return; }
+      const k={bold:'b',italic:'i',underline:'u',strike:'s',sup:'sup',sub:'sub'}[n];
+      const on=W.doc.slice(W.sel?W.sel[0]:before.sel[0], (W.sel?W.sel[1]:before.sel[1])+1).some(x=>x.f && x.f[k]);
+      FX.toast(FXNAME[n]+(on?'':' off')); selFlash(); return; }
+    case 'font':  if (changed){ FX.toast(`🔤 <span style="font-family:'${esc(a)}'">${esc(a)}</span>`); selFlash(); } else if (!before.sel) FX.toast(NOSEL, true); return;
+    case 'size':  if (changed){ FX.toast('Font size '+esc(a)); selFlash(); } else if (!before.sel) FX.toast(NOSEL, true); return;
+    case 'grow': case 'shrink': if (changed){ const s=W.sel||before.sel, x=W.doc[s[0]]; FX.toast((n==='grow'?'A⬆ ':'A⬇ ')+'Font size '+((x&&x.f&&x.f.size)||11)); selFlash(); } else if (!before.sel) FX.toast(NOSEL, true); return;
+    case 'fcolor': if (changed){ FX.toast(swatch(a)+' Font Color'); selFlash(); } else if (!before.sel) FX.toast(NOSEL, true); return;
+    case 'hlc':   if (changed){ FX.toast(swatch(a)+' Highlight'); selFlash(); } else if (!before.sel && W.pen) FX.toast(swatch(a)+' Now select a word.', true); return;
+    case 'hlnone': if (changed){ FX.toast(swatch('#fff')+' No Color'); selFlash(); } return;
+    case 'bsok':  if (changed) FX.toast('🔲 Border'); return;
+    default: if (FXNAME[n] && changed){ FX.toast(FXNAME[n]); selFlash(); }
+  }
+}
+/* ring + click sound on every tap in the Word screen */
+function tapRings(box){
+  box.addEventListener('pointerdown', e=>{ if (e.button>0) return; FX.ring(e.clientX, e.clientY); if (e.target.closest('[data-act],[data-part]')) tick(); }, true);
+}
 RENDER.part = (it, B) => {
   B.innerHTML = simShell();
   const box=$('#simbox',B);
   W = newW(Object.assign({doc:toks(it.doc || EXAM.partDoc), cur:3, mode:'parts', mission:{}}, it.w||{}));
   mountWord(box, ()=>{});
+  tapRings(box);
   renderW(); fitSim(); requestAnimationFrame(fitSim);
   let picked=null;
   box.addEventListener('click', e=>{
@@ -1287,7 +1422,7 @@ RENDER.part = (it, B) => {
     $$('.picked',box).forEach(x=>x.classList.remove('picked'));
     /* the ribbon has two areas (tabs + buttons): mark both */
     $$(`[data-part="${p.dataset.part}"]`,box).forEach(x=>x.classList.add('picked'));
-    picked=p.dataset.part; tick();
+    picked=p.dataset.part;
   }, true);
   EX.get = () => ({ answered: picked!==null, got: picked===it.part ? 1 : 0, a: picked ? (EXAM.partNames[picked]||picked) : '—', ok: EXAM.partNames[it.part]||it.part });
 };
@@ -1299,9 +1434,13 @@ RENDER.task = (it, B) => {
   $('#fhint').innerHTML = '<button class="reset" id="resetBtn">↺ Start this task again</button>';
   let acts=0;
   const reset=()=>{ W=it.setup(); W.mode='mission'; W.mission=W.mission||{}; W.tgt=null; W.gap=null; renderW(); };
-  mountWord(box, (n,a)=>{ if (W.mode!=='mission') return; applyAct(n,a); acts++; renderW(); });
+  mountWord(box, (n,a)=>{ if (W.mode!=='mission') return; const before=snapW(); applyAct(n,a); acts++; renderW();
+    if (n!=='select' && n!=='cursor' && n!=='rclick') FX.flashBtn(n, a);
+    tapFeedback(n, a, before); });
+  tapRings(box);
+  CLEANUP.push(FX.hide);
   reset(); fitSim(); requestAnimationFrame(()=>{ fitSim(); renderW(); });
-  $('#resetBtn').onclick=()=>{ reset(); tick(); };
+  $('#resetBtn').onclick=()=>{ reset(); tick(); FX.toast('↺ Start again', true); };
   EX.get = () => { const ok=!!it.check(W); return { answered: acts>0, got: ok?1:0, a: ok?'done correctly':'not done', ok:'done' }; };
 };
 /* wrap renderers so listeners from the last question are removed */
